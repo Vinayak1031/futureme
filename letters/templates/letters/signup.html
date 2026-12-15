@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Join FutureMe</title>
+    <style>
+        body {
+            background: #0c0b18;
+            color: white;
+            font-family: Arial;
+            padding: 25px;
+        }
+        .box {
+            max-width: 400px;
+            margin: 60px auto;
+            background: #171528;
+            padding: 30px;
+            border-radius: 18px;
+        }
+        input {
+            display: block;
+            width: 95%;
+            padding: 12px;
+            margin: 12px 0;
+        }
+        button {
+            background: #a78bfa;
+            padding: 12px;
+            border: 0;
+            cursor: pointer;
+        }
+        a { color: #c5a7ff; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h1>Join FutureMe ✦</h1>
+    <p>Create an account for your future memories.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Create Account</button>
+    </form>
+
+    <p>Already a member? <a href="/login/">Login</a></p>
+</div>
+</body>
+</html>

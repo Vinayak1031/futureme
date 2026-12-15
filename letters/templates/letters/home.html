@@ -1,0 +1,889 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureMe | Your Time Capsule</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 10% 10%, rgba(81,70,93,0.25), transparent 35%),
+                radial-gradient(circle at 90% 80%, rgba(81,70,93,0.18), transparent 35%),
+                #111827;
+            color: #f5f0f7;
+            font-family: 'DM Sans', sans-serif;
+            padding: 30px 7%;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 75px;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            color: #e5d5ed;
+            letter-spacing: 1px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .welcome {
+            color: #c5bacd;
+            font-size: 13px;
+        }
+
+        .signature-link,
+        .logout {
+            background: rgba(196,167,207,0.12);
+            border: 1px solid rgba(196,167,207,0.3);
+            color: #e5d5ed;
+            padding: 9px 17px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .signature-link:hover,
+        .logout:hover {
+            background: #51465D;
+            border-color: #c4a7cf;
+        }
+
+        .hero {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 65px;
+        }
+
+        .eyebrow {
+            color: #c4a7cf;
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 6vw, 58px);
+            line-height: 1.2;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #a9a1b3;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .main-container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .create-section {
+            background: rgba(255,255,255,0.035);
+            border: 1px solid rgba(196,167,207,0.15);
+            border-radius: 22px;
+            padding: 35px;
+            margin-bottom: 65px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            margin-bottom: 10px;
+            color: #eadff0;
+        }
+
+        .section-subtitle {
+            color: #a9a1b3;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            color: #d5c6dc;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            background: rgba(255,255,255,0.045);
+            border: 1px solid rgba(196,167,207,0.2);
+            border-radius: 12px;
+            padding: 14px 16px;
+            color: #f5f0f7;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #c4a7cf;
+            background: rgba(255,255,255,0.07);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #777080;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        input[type="date"] {
+            color-scheme: dark;
+        }
+
+        .create-btn {
+            background: linear-gradient(135deg, #51465D, #393347);
+            border: 1px solid rgba(196,167,207,0.25);
+            color: #fff;
+            padding: 14px 25px;
+            border-radius: 30px;
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .create-btn:hover {
+            background: linear-gradient(135deg, #62536D, #453B50);
+            transform: translateY(-2px);
+        }
+
+        .letters-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .letters-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            font-weight: 500;
+        }
+
+        .letter-count {
+            color: #b9a8c4;
+            font-size: 13px;
+        }
+
+        .letters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 38px 28px;
+        }
+
+        /* Envelope */
+        .envelope-card {
+            min-width: 0;
+        }
+
+        .envelope-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1.55 / 1;
+            background:
+                linear-gradient(145deg, #fff4df, #e8d4b3);
+            border-radius: 5px 5px 9px 9px;
+            box-shadow:
+                0 18px 30px rgba(0,0,0,0.30),
+                0 5px 10px rgba(0,0,0,0.20),
+                inset 0 1px 2px rgba(255,255,255,0.9),
+                inset 0 -5px 12px rgba(119,75,39,0.12);
+            overflow: hidden;
+            isolation: isolate;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .envelope-link:hover .envelope {
+            transform: translateY(-7px) rotate(-1deg);
+            box-shadow:
+                0 27px 38px rgba(0,0,0,0.38),
+                0 8px 15px rgba(0,0,0,0.20),
+                inset 0 1px 2px rgba(255,255,255,0.9);
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                linear-gradient(32deg, transparent 49.5%, rgba(151,111,68,0.22) 50%, transparent 50.6%),
+                linear-gradient(-32deg, transparent 49.5%, rgba(151,111,68,0.18) 50%, transparent 50.6%);
+            pointer-events: none;
+        }
+
+        .envelope-front {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background:
+                linear-gradient(145deg, transparent 49.5%, rgba(192,157,111,0.25) 50%, transparent 50.6%);
+            pointer-events: none;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            z-index: 4;
+            top: -1px;
+            left: 0;
+            width: 100%;
+            height: 57%;
+            background: linear-gradient(155deg, #f9ebd2, #dfc39b);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            filter: drop-shadow(0 4px 3px rgba(91,57,28,0.22));
+            transition: transform 0.65s ease;
+        }
+
+        .envelope.is-open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope-title {
+            position: absolute;
+            z-index: 3;
+            left: 12%;
+            right: 12%;
+            top: 29%;
+            text-align: center;
+            color: #674b35;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(16px, 2vw, 21px);
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+            text-shadow: 0 1px rgba(255,255,255,0.7);
+        }
+
+        .envelope-date {
+            position: absolute;
+            z-index: 3;
+            left: 10%;
+            right: 10%;
+            bottom: 13%;
+            text-align: center;
+            color: #896d50;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        /* Photorealistic ornamental wax seal image */
+        .wax-seal {
+            position: absolute;
+            z-index: 6;
+            left: 50%;
+            top: 54%;
+            width: 88px;
+            height: 88px;
+            object-fit: contain;
+            transform: translate(-50%, -50%);
+            filter: drop-shadow(0 7px 7px rgba(35,0,8,0.48));
+            transition: opacity 0.35s ease, transform 0.45s ease;
+            pointer-events: none;
+        }
+
+        .envelope.is-open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.6);
+        }
+
+        .seal-imprint {
+            display: none;
+            position: absolute;
+            z-index: 5;
+            left: 50%;
+            top: 54%;
+            width: 82px;
+            height: 82px;
+            transform: translate(-50%, -50%);
+            border-radius: 48% 52% 50% 50%;
+            border: 2px solid rgba(115,25,30,0.30);
+            background:
+                repeating-conic-gradient(from 0deg,
+                    rgba(125,35,38,0.12) 0deg 4deg,
+                    transparent 4deg 10deg);
+            box-shadow:
+                inset 0 4px 8px rgba(94,25,24,0.24),
+                0 1px 2px rgba(255,255,255,0.48);
+        }
+
+        .seal-imprint::before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border-radius: 50%;
+            border: 1px solid rgba(115,25,30,0.28);
+            box-shadow: inset 0 2px 4px rgba(94,25,24,0.18);
+        }
+
+        .envelope.is-open .seal-imprint {
+            display: block;
+        }
+
+        .envelope-caption {
+            text-align: center;
+            color: #d7c9df;
+            font-size: 12px;
+            margin-top: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .envelope-caption strong {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            color: #f0e5f3;
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        /* Live countdown timer */
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 7px;
+            width: 100%;
+            margin-top: 16px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .countdown-item {
+            min-width: 0;
+            background: rgba(196,167,207,0.10);
+            border: 1px solid rgba(196,167,207,0.20);
+            border-radius: 10px;
+            padding: 10px 3px;
+            text-align: center;
+        }
+
+        .countdown-number {
+            display: block;
+            color: #f3e5fa;
+            font-size: 21px;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .countdown-label {
+            display: block;
+            color: #c4a7cf;
+            font-size: 9px;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .countdown-message {
+            grid-column: 1 / -1;
+            color: #d8bfdc;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        .envelope-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .open-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: #fff;
+            background: rgba(196,167,207,0.16);
+            border: 1px solid rgba(196,167,207,0.35);
+            border-radius: 25px;
+            padding: 8px 17px;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .open-btn:hover {
+            background: rgba(196,167,207,0.3);
+        }
+
+        .locked-label {
+            color: #c8b9d1;
+            font-size: 12px;
+        }
+
+        .delete-form {
+            display: inline;
+        }
+
+        .delete-btn {
+            background: transparent;
+            border: none;
+            color: #bca8c8;
+            font-family: inherit;
+            font-size: 12px;
+            cursor: pointer;
+            opacity: 0.75;
+        }
+
+        .delete-btn:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 55px 20px;
+            border: 1px dashed rgba(196,167,207,0.25);
+            border-radius: 20px;
+            color: #aaa0b2;
+            line-height: 1.8;
+        }
+
+        .empty-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 85px;
+            color: #777080;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 22px 5%;
+            }
+
+            nav {
+                margin-bottom: 55px;
+                align-items: flex-start;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .nav-right {
+                gap: 8px;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+
+            .welcome {
+                display: none;
+            }
+
+            .signature-link,
+            .logout {
+                padding: 8px 11px;
+                font-size: 11px;
+            }
+
+            .hero {
+                margin-bottom: 45px;
+            }
+
+            .create-section {
+                padding: 23px 18px;
+            }
+
+            .letters-heading h2 {
+                font-size: 24px;
+            }
+
+            .letters-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .envelope {
+                max-width: 430px;
+                margin: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">FutureMe ♡</div>
+
+    <div class="nav-right">
+        <div class="welcome">
+            Welcome back, {{ request.user.username }}
+        </div>
+
+        <a href="{% url 'signature_settings' %}" class="signature-link">
+            My Signature ✍️
+        </a>
+
+        <form method="POST" action="/logout/">
+            {% csrf_token %}
+            <button class="logout" type="submit">Logout ↗</button>
+        </form>
+    </div>
+</nav>
+
+<div class="hero">
+    <div class="eyebrow">A little message to tomorrow</div>
+
+    <h1>Dear past me,<br>meet your future.</h1>
+
+    <p>
+        Some thoughts deserve to be saved.
+        Write a letter to your future self, lock it away,
+        and let time decide when you get to read it.
+    </p>
+</div>
+
+<div class="main-container">
+
+    <section class="create-section">
+        <h2 class="section-title">Write a letter to yourself ♡</h2>
+
+        <p class="section-subtitle">
+            Capture this moment. Your future self will thank you.
+        </p>
+
+        <form method="POST" action="">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="title">Letter title</label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="A little message for future me..."
+                    maxlength="200"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="message">Your message</label>
+                <textarea
+                    id="message"
+                    name="message"
+                    placeholder="Write whatever is on your mind..."
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="unlock_date">When should this letter unlock?</label>
+                <input
+                    type="date"
+                    id="unlock_date"
+                    name="unlock_date"
+                    min="{{ today|date:'Y-m-d' }}"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="create-btn">
+                Seal my letter ♡
+            </button>
+        </form>
+    </section>
+
+    <section>
+        <div class="letters-heading">
+            <h2>Your time capsules</h2>
+
+            <span class="letter-count">
+                {{ letters|length }} letter{% if letters|length != 1 %}s{% endif %}
+            </span>
+        </div>
+
+        {% if letters %}
+            <div class="letters-grid">
+
+                {% for letter in letters %}
+                    <div class="envelope-card">
+
+                        {% if letter.unlock_date <= today %}
+                            <a
+                                href="{% url 'open_letter' letter.id %}"
+                                class="envelope-link"
+                            >
+                        {% endif %}
+
+                        <div class="envelope {% if letter.unlock_date <= today %}is-open{% endif %}">
+
+                            <div class="envelope-front"></div>
+                            <div class="envelope-flap"></div>
+
+                            <div class="envelope-title">
+                                {{ letter.title }}
+                            </div>
+
+                            <div class="envelope-date">
+                                {% if letter.unlock_date <= today %}
+                                    OPENED WITH LOVE
+                                {% else %}
+                                    SEALED UNTIL {{ letter.unlock_date|date:"d M Y" }}
+                                {% endif %}
+                            </div>
+
+                            <img
+                                class="wax-seal"
+                                src="{% static 'letters/wax-seal.png' %}"
+                                alt=""
+                                aria-hidden="true"
+                            >
+                            <div class="seal-imprint"></div>
+
+                        </div>
+
+                        {% if letter.unlock_date <= today %}
+                            </a>
+                        {% endif %}
+
+                        <div class="envelope-caption">
+                            <strong>{{ letter.title }}</strong>
+                            Created {{ letter.created_at|date:"d M Y" }}
+                        </div>
+
+                        <div class="envelope-actions">
+                            {% if letter.unlock_date <= today %}
+                                <a
+                                    href="{% url 'open_letter' letter.id %}"
+                                    class="open-btn"
+                                >
+                                    Open letter ↗
+                                </a>
+                            {% else %}
+                                <span class="locked-label">🔒 Still sealed</span>
+                            {% endif %}
+
+                            <form
+                                method="POST"
+                                action="{% url 'delete_letter' letter.id %}"
+                                class="delete-form"
+                                onsubmit="return confirm('Are you sure you want to delete this letter?');"
+                            >
+                                {% csrf_token %}
+                                <button type="submit" class="delete-btn">
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+
+                        <div
+                            class="countdown"
+                            data-date="{{ letter.unlock_date|date:'Y-m-d' }}"
+                            aria-live="polite"
+                        >
+                            <div class="countdown-item">
+                                <span class="countdown-number">--</span>
+                                <span class="countdown-label">MONTHS</span>
+                            </div>
+
+                            <div class="countdown-item">
+                                <span class="countdown-number">--</span>
+                                <span class="countdown-label">DAYS</span>
+                            </div>
+
+                            <div class="countdown-item">
+                                <span class="countdown-number">--</span>
+                                <span class="countdown-label">HOURS</span>
+                            </div>
+
+                            <div class="countdown-item">
+                                <span class="countdown-number">--</span>
+                                <span class="countdown-label">SECONDS</span>
+                            </div>
+
+                            <div class="countdown-message">
+                                ♡ Every second brings you closer
+                            </div>
+                        </div>
+
+                    </div>
+                {% endfor %}
+
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">✉️</div>
+
+                <p>
+                    Your time capsule is empty for now.<br>
+                    Write your first letter and give it to your future self.
+                </p>
+            </div>
+        {% endif %}
+    </section>
+
+</div>
+
+<footer>
+    MADE WITH LOVE, FOR YOUR FUTURE SELF ♡
+</footer>
+
+<script>
+(function () {
+
+    function addMonths(date, months) {
+        const result = new Date(date);
+        const originalDay = result.getDate();
+
+        result.setDate(1);
+        result.setMonth(result.getMonth() + months);
+
+        const lastDay = new Date(
+            result.getFullYear(),
+            result.getMonth() + 1,
+            0
+        ).getDate();
+
+        result.setDate(Math.min(originalDay, lastDay));
+
+        return result;
+    }
+
+    function updateCountdowns() {
+
+        document.querySelectorAll(".countdown[data-date]").forEach(function (element) {
+
+            const parts = element.dataset.date.split("-");
+
+            if (parts.length !== 3) {
+                element.innerHTML =
+                    '<div class="countdown-message">Unlock date unavailable</div>';
+                return;
+            }
+
+            // The Django unlock_date field stores a date, not a time.
+            // The countdown therefore targets midnight at the start
+            // of the selected date in the visitor's local timezone.
+            const target = new Date(
+                Number(parts[0]),
+                Number(parts[1]) - 1,
+                Number(parts[2]),
+                0, 0, 0
+            );
+
+            const now = new Date();
+
+            if (target.getTime() <= now.getTime()) {
+                element.innerHTML =
+                    '<div class="countdown-message">♡ Your letter is ready to open!</div>';
+                return;
+            }
+
+            let months =
+                (target.getFullYear() - now.getFullYear()) * 12 +
+                target.getMonth() - now.getMonth();
+
+            let monthDate = addMonths(now, months);
+
+            if (monthDate.getTime() > target.getTime()) {
+                months--;
+                monthDate = addMonths(now, months);
+            }
+
+            const remaining = target.getTime() - monthDate.getTime();
+
+            const days = Math.floor(remaining / 86400000);
+            const hours = Math.floor((remaining % 86400000) / 3600000);
+            const minutes = Math.floor((remaining % 3600000) / 60000);
+            const seconds = Math.floor((remaining % 60000) / 1000);
+
+            element.innerHTML = `
+                <div class="countdown-item">
+                    <span class="countdown-number">${months}</span>
+                    <span class="countdown-label">MONTHS</span>
+                </div>
+
+                <div class="countdown-item">
+                    <span class="countdown-number">${days}</span>
+                    <span class="countdown-label">DAYS</span>
+                </div>
+
+                <div class="countdown-item">
+                    <span class="countdown-number">${hours}</span>
+                    <span class="countdown-label">HOURS</span>
+                </div>
+
+                <div class="countdown-item">
+                    <span class="countdown-number">${seconds}</span>
+                    <span class="countdown-label">SECONDS</span>
+                </div>
+
+                <div class="countdown-message">
+                    ♡ ${minutes} minutes and counting
+                </div>
+            `;
+        });
+    }
+
+    updateCountdowns();
+
+    // Refresh every second.
+    window.setInterval(updateCountdowns, 1000);
+
+})();
+</script>
+
+</body>
+</html>

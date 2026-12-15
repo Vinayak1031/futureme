@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Signature | FutureMe</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 25px 16px;
+            background:
+                radial-gradient(ellipse at 50% 0%, #29213b 0%, transparent 55%),
+                #111827;
+            color: #eee9f5;
+            font-family: 'DM Sans', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            text-align: center;
+        }
+
+        .heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #b8a6c9;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #51465D, #393347);
+            border: 1px solid rgba(220,205,235,0.18);
+            border-radius: 22px;
+            padding: 35px 28px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            font-size: 13px;
+            color: #e4d5eb;
+            margin-bottom: 12px;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            background: rgba(17,24,39,0.55);
+            color: white;
+            font-size: 17px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #c5a7d8;
+        }
+
+        .preview-label {
+            margin-top: 30px;
+            color: #d8c5e0;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .preview {
+            font-family: 'Caveat', cursive;
+            font-size: 48px;
+            color: #fff5e9;
+            margin: 12px 0 25px;
+            min-height: 60px;
+            overflow-wrap: anywhere;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+            background: #d8c5e0;
+            color: #29213b;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #eee0f5;
+            transform: translateY(-2px);
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #d8c5e0;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back:hover {
+            color: white;
+        }
+
+        @media(max-width: 500px) {
+            .heading {
+                font-size: 30px;
+            }
+
+            .card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="heading">Your Signature ♡</h1>
+
+    <p class="subtitle">
+        Every letter deserves a personal touch.<br>
+        Choose the signature you want to leave on all your letters.
+    </p>
+
+    <div class="card">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="signature">Your personal signature</label>
+
+            <input
+                type="text"
+                id="signature"
+                name="signature"
+                maxlength="100"
+                value="{{ profile.signature }}"
+                placeholder="Write your name..."
+                required
+            >
+
+            <div class="preview-label">SIGNATURE PREVIEW</div>
+
+            <div class="preview" id="preview">
+                {{ profile.signature|default:"Your name ♡" }}
+            </div>
+
+            <button type="submit">Save my signature ♡</button>
+
+        </form>
+
+    </div>
+
+    <a href="{% url 'home' %}" class="back">
+        ← Back to FutureMe
+    </a>
+
+</div>
+
+<script>
+    const input = document.getElementById("signature");
+    const preview = document.getElementById("preview");
+
+    input.addEventListener("input", function() {
+        preview.textContent = this.value || "Your name ♡";
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login | FutureMe</title>
+    <style>
+        body {
+            background: #0c0b18;
+            color: white;
+            font-family: Arial;
+            padding: 25px;
+        }
+        .box {
+            max-width: 400px;
+            margin: 60px auto;
+            background: #171528;
+            padding: 30px;
+            border-radius: 18px;
+        }
+        input {
+            display: block;
+            width: 95%;
+            padding: 12px;
+            margin: 12px 0;
+        }
+        button {
+            background: #a78bfa;
+            padding: 12px;
+            border: 0;
+            cursor: pointer;
+        }
+        a { color: #c5a7ff; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h1>Welcome Back ✦</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Login</button>
+    </form>
+
+    <p>New here? <a href="/signup/">Create Account</a></p>
+</div>
+</body>
+</html>

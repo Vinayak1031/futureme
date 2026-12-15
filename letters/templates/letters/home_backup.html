@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureMe — Letters to Tomorrow</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: Lavender;
+            color: black;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 650px;
+            height: 650px;
+            background: radial-gradient(circle, #6d28d9 0%, transparent 70%);
+            top: -250px;
+            left: -180px;
+            opacity: 0.22;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, #4338ca 0%, transparent 70%);
+            bottom: -300px;
+            right: -150px;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 26px 8%;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #a78bfa;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .welcome {
+            font-size: 14px;
+            color: #a5a5bb;
+        }
+
+        .logout {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            padding: 9px 17px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        .logout:hover {
+            background: #7c3aed;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 75px 20px 55px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tag {
+            display: inline-block;
+            border: 1px solid rgba(167,139,250,0.3);
+            background: rgba(139,92,246,0.1);
+            color: #c4b5fd;
+            padding: 8px 17px;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 6vw, 68px);
+            line-height: 1.15;
+            font-weight: 600;
+            letter-spacing: -1.5px;
+        }
+
+        h1 span {
+            color: #a78bfa;
+        }
+
+        .subtitle {
+            max-width: 540px;
+            margin: 20px auto 0;
+            color: #9293ac;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 25px 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .create-card {
+            max-width: 720px;
+            margin: 0 auto 70px;
+            padding: 35px;
+            border-radius: 24px;
+            background: rgba(255,255,255,0.045);
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 80px rgba(0,0,0,0.2);
+        }
+
+        .create-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .create-card p {
+            color: #9293ac;
+            font-size: 14px;
+            margin-bottom: 27px;
+        }
+
+        label {
+            display: block;
+            color: #c5c4d8;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        input, textarea {
+            width: 100%;
+            background: rgba(8,9,20,0.75);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 15px;
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            margin-bottom: 22px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 3px rgba(139,92,246,0.12);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            box-shadow: 0 8px 25px rgba(109,40,217,0.25);
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(109,40,217,0.4);
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+        }
+
+        .section-heading span {
+            color: #8d8da6;
+            font-size: 13px;
+        }
+
+        .letters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .letter-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 27px;
+            border-radius: 20px;
+            transition: 0.3s;
+            animation: appear 0.6s ease both;
+        }
+
+        .letter-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(167,139,250,0.35);
+            background: rgba(139,92,246,0.07);
+        }
+
+        .letter-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            background: rgba(139,92,246,0.15);
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .letter-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .letter-date {
+            color: #9293ac;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .status {
+            display: inline-block;
+            font-size: 11px;
+            padding: 7px 12px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+        }
+
+        .locked {
+            color: #c4b5fd;
+            background: rgba(139,92,246,0.13);
+            border: 1px solid rgba(139,92,246,0.2);
+        }
+
+        .unlocked {
+            color: #86efac;
+            background: rgba(34,197,94,0.1);
+            border: 1px solid rgba(34,197,94,0.2);
+        }
+
+        .letter-link {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.07);
+            color: white;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .letter-link:hover {
+            background: #7c3aed;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px 20px;
+            color: #9293ac;
+            border: 1px dashed rgba(255,255,255,0.12);
+            border-radius: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #62627b;
+            font-size: 12px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 20px 5%;
+            }
+
+            .welcome {
+                display: none;
+            }
+
+            .hero {
+                padding: 55px 20px 40px;
+            }
+
+            .create-card {
+                padding: 25px 20px;
+            }
+
+            .section-heading h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Future<span>Me.</span></div>
+
+    <div class="nav-right">
+        <div class="welcome">Welcome back, {{ request.user.username }}</div>
+
+        <form method="POST" action="/logout/">
+            {% csrf_token %}
+            <button class="logout" type="submit">Logout ↗</button>
+        </form>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="tag">✦ YOUR PERSONAL TIME CAPSULE</div>
+
+    <h1>Dear past me,<br><span>meet your future.</span></h1>
+
+    <p class="subtitle">
+        A quiet little space to leave your thoughts, dreams and promises.
+        Write a letter today. Let your future self discover it tomorrow.
+    </p>
+</header>
+
+<main class="container">
+
+    <section class="create-card">
+        <h2>Write to your future self ✉</h2>
+        <p>Some thoughts deserve to be saved for another day.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="title">Letter title</label>
+            <input type="text" id="title" name="title"
+                   placeholder="A letter to the person I'll become..."
+                   required>
+
+            <label for="message">Your message</label>
+            <textarea id="message" name="message"
+                      placeholder="Write whatever is on your mind. Your future self is listening..."
+                      required></textarea>
+
+            <label for="unlock_date">When should this letter unlock?</label>
+            <input type="date" id="unlock_date" name="unlock_date" required>
+
+            <button class="submit-btn" type="submit">
+                Seal my letter ✨
+            </button>
+        </form>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <h2>Your time capsules</h2>
+            <span>{{ letters|length }} letters saved</span>
+        </div>
+
+        {% if letters %}
+        <div class="letters-grid">
+
+            {% for letter in letters %}
+            <article class="letter-card">
+
+                <div class="letter-icon">
+                    {% if letter.unlock_date > today %}
+                        🔒
+                    {% else %}
+                        💌
+                    {% endif %}
+                </div>
+
+                <h3>{{ letter.title }}</h3>
+
+                <div class="letter-date">
+                    Unlock date · {{ letter.unlock_date|date:"M d, Y" }}
+                </div>
+
+                {% if letter.unlock_date > today %}
+                    <div class="status locked">🔒 Sealed for the future</div>
+
+<div class="countdown"
+     data-unlock="{{ letter.unlock_date|date:'Y-m-d' }}">
+    Calculating countdown...
+</div>
+                    <div class="letter-link">Your message is waiting...</div>
+                {% else %}
+                    <div class="status unlocked">✦ Ready to open</div>
+                    <a class="letter-link" href="{% url 'open_letter' letter.id %}">
+                        Open your letter →
+                    </a>
+                {% endif %}
+
+                <form method="POST" action="{% url 'delete_letter' letter.id %}"
+                      onsubmit="return confirm('Are you sure you want to delete this letter?');"
+                      style="margin-top:12px;">
+                    {% csrf_token %}
+                    <button type="submit"
+                            style="width:100%;padding:10px;background:transparent;border:1px solid rgba(255,255,255,0.08);color:#888;font-family:inherit;border-radius:10px;cursor:pointer;">
+                        Delete letter
+                    </button>
+                </form>
+
+            </article>
+            {% endfor %}
+
+        </div>
+        {% else %}
+        <div class="empty">
+            <div style="font-size:35px;margin-bottom:15px;">🕯️</div>
+            <h3 style="font-family:'Playfair Display',serif;margin-bottom:10px;">
+                Your future is waiting
+            </h3>
+            <p>Your first letter will appear here once you write it.</p>
+        </div>
+        {% endif %}
+    </section>
+
+</main>
+
+<footer>
+    Made with ♡ for the person you're becoming · FutureMe
+</footer>
+<script>
+function updateCountdowns() {
+    document.querySelectorAll(".countdown").forEach(element => {
+        const unlockDate = new Date(element.dataset.unlock + "T00:00:00");
+        const now = new Date();
+        const difference = unlockDate - now;
+
+        if (difference <= 0) {
+            element.innerHTML = "✨ Unlocking day has arrived!";
+            return;
+        }
+
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((difference / (1000 * 60)) % 60);
+        const seconds = Math.floor((difference / 1000) % 60);
+
+        element.innerHTML = `
+            ⏳ ${days}d ${hours}h ${minutes}m ${seconds}s remaining
+        `;
+    });
+}
+
+updateCountdowns();
+setInterval(updateCountdowns, 1000);
+</script>
+</body>
+</html>
